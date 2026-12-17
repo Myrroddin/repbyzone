@@ -1,8 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/TradeSkillMaster/wowlua-ls/main/editors/vscode/wowluarc.schema.json",
-  "library": ["Libs/"],
-  "flavors": ["retail", "classic", "classic_era"],
+  "library": [
+    "Libs/"
+  ],
+  "flavors": [
+    "retail",
+    "classic",
+    "classic_era",
+    "forever"
+  ],
   "diagnostics": {
-    "enable": ["need-check-nil"]
-  }
+    "enable": [
+      "need-check-nil"
+    ]
+  },
+  "addonRoot": true
 }

@@ -10,11 +10,12 @@ That includes city reputations such as Stormwind and Orgrimmar, battleground rep
 - Falls back to a configurable default watched reputation when an area has no specific mapping
 - Can print a chat message whenever the watched reputation changes
 - Can keep switching while you are on taxi flights
-- Supports Classic Era variants, The Burning Crusade Classic, Wrath of the Lich King Classic, Mists of Pandaria Classic, and Retail
+- Supports Classic Era variants, Forever, The Burning Crusade Classic, Wrath of the Lich King Classic, Mists of Pandaria Classic, and Retail
 
 ## Version-specific features
 
 - Classic Era variants, including Hardcore, Fresh, and Season of Discovery, support zone, subzone, instance, battleground, fallback, taxi, and verbose handling
+- Forever currently uses the Classic Era mappings as its baseline; dedicated Forever data remains to be added
 - The Burning Crusade Classic supports the same core switching behavior as Classic Era
 - Wrath of the Lich King Classic adds faction tabard support in older 5-player dungeons
 - Mists of Pandaria Classic adds Pandaren handling and includes the same faction tabard support in older 5-player dungeons
@@ -40,6 +41,8 @@ This is an exclusive client for China, of which I have no access, and cannot tes
 4. If no mapping exists, it uses your configured default watched reputation.
 5. If the default is set to None, the watched reputation bar is cleared when no mapped reputation exists.
 
+Location events update the watched reputation directly. If the mapped faction is unavailable, RepByZone tries your character's preferred reputation, then the racial fallback, and finally clears the bar if none can be watched.
+
 On supported clients, special rules can also take precedence:
 
 - Faction tabards in older 5-player dungeons
@@ -57,7 +60,6 @@ On supported clients, special rules can also take precedence:
 - Watch subzones
 - Print chat messages when the watched reputation changes
 - Switch reputations while on taxi flights
-- Adjust the delay used after zone changes before reading reputation data
 - Choose a default watched reputation per character
 - Use the Profiles tab to keep separate settings for alts or different play styles
 - Wrath of the Lich King Classic, Mists of Pandaria Classic, and Retail: use faction tabards in supported dungeons
@@ -99,4 +101,3 @@ Helpful details to include in a report:
 
 - The WoW API does not let addons watch a reputation your character has not discovered yet.
 - After a character first gains or loses reputation with that faction, RepByZone can switch to it normally.
-- Blizzard's API can lag briefly after zone changes, so the addon uses a configurable delay before updating the watched bar.
