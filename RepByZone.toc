@@ -20,13 +20,13 @@
 ## X-Curse-Project-ID: 348072
 ## X-WoWI-ID: 25407
 ## X-Wago-ID: q96dZlGO
-## IconTexture: Interface\AddOns\RepByZone\Icon\RBZ_icon.png
+## IconTexture: Interface\Icons\Achievement_Reputation_06
 
 ## SavedVariables: RepByZoneDB
 ## OptionalDeps: LibStub, CallbackHandler-1.0, Ace3, LibAboutPanel-2.0
 
 ## X-Date: @project-date-iso@
-## X-Localizations: enUS, deDE, esES, esMX, frFR, itIT, ptBR, koKR, ruRU, zhCN, zhTW
+## X-Localizations: enUS, deDE, esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW
 ## X-Credits: Inspired by Diplomancer, written by Phanx and Talyrius
 ## Category: Quests
 ## Category-deDE: Quests
@@ -67,31 +67,27 @@ Locales\zhCN.lua
 Locales\zhTW.lua
 
 Core.lua
+InstanceData.lua
 
 # Classic Era and Forever
 ZoneData-Vanilla.lua [AllowLoadGameType vanilla, forever] [ExcludeLoadGameType tbc, wrath, mists, standard]
 SubZoneData-Vanilla.lua [AllowLoadGameType vanilla, forever] [ExcludeLoadGameType tbc, wrath, mists, standard]
-InstanceData-Vanilla.lua [AllowLoadGameType vanilla, forever] [ExcludeLoadGameType tbc, wrath, mists, standard]
 
 # The Burning Crusade Classic
 ZoneData-TBC.lua [AllowLoadGameType tbc] [ExcludeLoadGameType vanilla, forever, wrath, mists, standard]
 SubZoneData-TBC.lua [AllowLoadGameType tbc] [ExcludeLoadGameType vanilla, forever, wrath, mists, standard]
-InstanceData-TBC.lua [AllowLoadGameType tbc] [ExcludeLoadGameType vanilla, forever, wrath, mists, standard]
 
 # Wrath of the Lich King Classic / Titan Reforged
 ZoneData-Wrath.lua [AllowLoadGameType wrath] [ExcludeLoadGameType vanilla, forever, tbc, mists, standard]
 SubZoneData-Wrath.lua [AllowLoadGameType wrath] [ExcludeLoadGameType vanilla, forever, tbc, mists, standard]
-InstanceData-Wrath.lua [AllowLoadGameType wrath] [ExcludeLoadGameType vanilla, forever, tbc, mists, standard]
 
 # Mists of Pandaria Classic
 ZoneData-Mists.lua [AllowLoadGameType mists] [ExcludeLoadGameType vanilla, forever, tbc, wrath, standard]
 SubZoneData-Mists.lua [AllowLoadGameType mists] [ExcludeLoadGameType vanilla, forever, tbc, wrath, standard]
-InstanceData-Mists.lua [AllowLoadGameType mists] [ExcludeLoadGameType vanilla, forever, tbc, wrath, standard]
 
 # Standard / Retail
 ZoneData-Mainline.lua [AllowLoadGameType standard] [ExcludeLoadGameType vanilla, forever, tbc, wrath, mists]
 SubZoneData-Mainline.lua [AllowLoadGameType standard] [ExcludeLoadGameType vanilla, forever, tbc, wrath, mists]
-InstanceData-Mainline.lua [AllowLoadGameType standard] [ExcludeLoadGameType vanilla, forever, tbc, wrath, mists]
 
 # Shared settings hide features unavailable on the current client.
 Options.lua
