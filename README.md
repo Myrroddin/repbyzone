@@ -15,7 +15,7 @@ That includes city reputations such as Stormwind and Orgrimmar, battleground rep
 ## Version-specific features
 
 - Classic Era variants, including Hardcore, Fresh, and Season of Discovery, support zone, subzone, instance, battleground, fallback, taxi, and verbose handling
-- Forever currently uses the Classic Era mappings as its baseline; dedicated Forever data remains to be added
+- Forever builds on Classic Era mappings with its own zone and instance reputation mappings
 - The Burning Crusade Classic supports the same core switching behavior as Classic Era
 - Wrath of the Lich King Classic adds faction tabard support in older 5-player dungeons
 - Mists of Pandaria Classic adds Pandaren handling and includes the same faction tabard support in older 5-player dungeons
