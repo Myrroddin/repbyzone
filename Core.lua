@@ -183,7 +183,7 @@ local function GetRacialRep()
 	if race == "Pandaren" then return addon:GetFactionID(1353, 1352, 1216) or 1216 end
 	if race == "Dracthyr" then return addon:GetFactionID(2524, 2523) or 0 end
 	if race == "Harronir" then return addon:GetFactionID(2729, 2728) or 0 end
-	if race == "Skyborne" then return addon:GetFactionID(1090, 81) or 0 end
+	if race == "Skyborne" then return addon:GetFactionID(2779, 2778) or 0 end
 	return racialFactions[race] or addon:GetFactionID(72, 76) or 0
 end
 
@@ -271,6 +271,10 @@ end
 
 function addon:ConfigureEvents()
 	self:UnregisterAllEvents()
+	-- Login and instance loads need a location refresh even when no zoning event follows.
+	self:RegisterEvent("PLAYER_ENTERING_WORLD", "SwitchedZones")
+	-- Reputation data can arrive after the first location event on every client.
+	self:RegisterEvent("UPDATE_FACTION", "UpdateTabardStanding")
 	self:RegisterEvent("ZONE_CHANGED_NEW_AREA", "SwitchedZones")
 	self:RegisterEvent("PLAYER_CONTROL_LOST", "CheckTaxi")
 	self:RegisterEvent("PLAYER_CONTROL_GAINED", "CheckTaxi")
@@ -280,7 +284,6 @@ function addon:ConfigureEvents()
 	end
 	if self.hasTabards and db.useFactionTabards then
 		self:RegisterEvent("UNIT_INVENTORY_CHANGED", "GetEquippedTabard")
-		self:RegisterEvent("UPDATE_FACTION", "UpdateTabardStanding")
 	end
 	if IsPlayerNeutral() then
 		self:RegisterEvent("NEUTRAL_FACTION_SELECT_RESULT", "OnFactionSelected")
@@ -438,12 +441,9 @@ local tabard_itemIDs_to_factionIDs = {
 function addon:UpdateTabardStanding(event)
 	local _, reaction
 	if tabardID then _, reaction = GetFactionInfoByID(tabardID) end
-	local isExalted = reaction == MAX_REPUTATION_REACTION
-	if isExalted ~= tabardStandingStatus then
-		tabardStandingStatus = isExalted
-		-- Initialization only populates state; actual reputation events may change the watched faction.
-		if event then self:SwitchedZones() end
-	end
+	tabardStandingStatus = reaction == MAX_REPUTATION_REACTION
+	-- Initialization only fills tabard state; UPDATE_FACTION also retries location selection.
+	if event then self:SwitchedZones() end
 end
 
 ---@param event string?
@@ -507,51 +507,68 @@ local function WatchFaction(factionID)
 		if not name then return false end
 	end
 
+	local applied = false
 	if SetWatchedFactionByID then
 		SetWatchedFactionByID(factionID)
+		applied = true
 	elseif factionID == 0 then
 		SetWatchedFactionIndex(0)
+		applied = true
 	else
 		addon:OpenAllFactionHeaders()
 		for index = 1, GetNumFactions() do
 			local _, _, _, id = GetFactionInfo(index)
 			if id == factionID then
 				SetWatchedFactionIndex(index)
+				applied = true
 				break
 			end
 		end
 		addon:CloseAllFactionHeaders()
 	end
 
-	if GetWatchedFactionID() ~= factionID then return false end
+	-- The watched-faction getter may lag behind a successful setter. Do not replace
+	-- an accepted location selection with the fallback based on that immediate read.
+	if not applied then return false end
 	if name and db.verbose then addon:Print(L["Now watching %s"]:format(name)) end
 	return true
 end
 
 function addon:SwitchedZones()
-	if not db or not db.enabled or not self:IsEnabled() or (not db.watchOnTaxi and isOnTaxi) then return end
-	if not instancesAndFactions or not zonesAndFactions or not subZonesAndFactions then self:RefreshFactionData() end
+	if not db.enabled or (not db.watchOnTaxi and isOnTaxi) then return end
 
+	-- Outdoor zones and instances have separate identifiers and validation requirements.
 	local inInstance, instanceType = IsInInstance()
-	local _, _, difficultyID, _, _, _, _, instanceID = GetInstanceInfo()
-	local mapID = GetBestMapForUnit("player")
+	if inInstance and (not instanceType or instanceType == "none") then return end
 
-	local mapInfo = mapID and GetMapInfo(mapID)
-	local parentMapID = mapInfo and mapInfo.parentMapID
+	local mapID, parentMapID, instanceID, difficultyID
+	if inInstance then
+		local instanceName, _, reportedDifficultyID, _, _, _, _, reportedInstanceID = GetInstanceInfo()
+		if not instanceName or not reportedInstanceID or reportedInstanceID <= 0 then return end
+		instanceID, difficultyID = reportedInstanceID, reportedDifficultyID
+	else
+		mapID = GetBestMapForUnit("player")
+		if not mapID or mapID <= 0 then return end
+		local mapInfo = GetMapInfo(mapID)
+		if not mapInfo then return end
+		parentMapID = mapInfo.parentMapID
+	end
+
+	-- An empty reputation list during login is not an unknown location faction.
+	-- World-entry, zoning and reputation events retry without choosing a premature fallback.
+	if GetNumFactions() == 0 then return end
+	if not instancesAndFactions or not zonesAndFactions or not subZonesAndFactions then self:RefreshFactionData() end
 
 	local bodyguardZone = mapID and self.WoDFollowerZones[mapID] and mapID
 	if not bodyguardZone and parentMapID and self.WoDFollowerZones[parentMapID] then bodyguardZone = parentMapID end
 	local watchBodyguard = self.isStandard and bodyguardRepID and bodyguardZone and db.watchWoDBodyGuards[bodyguardZone]
-	local lookupSubzone = db.watchSubZones and not watchBodyguard
-
-	-- These two Stromgarde instances have meaningful subzone overrides.
-	if inInstance and not (self.isStandard and (instanceID == 1155 or instanceID == 1804)) then lookupSubzone = false end
-
-	local subzone = lookupSubzone and GetMinimapZoneText()
-
 	local tabardFactionID = inInstance and instanceType == "party" and self.hasTabards and db.useFactionTabards
 	and tabardID and (not db.ignoreExaltedTabards or not tabardStandingStatus)
 	and not (self.tabardExemptDungeons and self.tabardExemptDungeons[instanceID]) and tabardID
+
+	-- Tabards win over subzones; an active bodyguard replaces outdoor location data.
+	local lookupSubzone = db.watchSubZones and not watchBodyguard and not tabardFactionID
+	local subzone = lookupSubzone and GetMinimapZoneText()
 
 	local difficultyFactionID
 	if self.isStandard then
@@ -562,11 +579,10 @@ function addon:SwitchedZones()
 		end
 	end
 
-	-- Preserve the existing tabard, instance, subzone, bodyguard, and zone precedence.
+	-- Location data is the base; enabled subzones override it, and eligible tabards win.
 	local factionID = tabardFactionID
-	or (inInstance and difficultyFactionID)
 	or (subzone and (citySubZonesAndFactions[subzone] or subZonesAndFactions[subzone]))
-	or (inInstance and instancesAndFactions[instanceID])
+	or (inInstance and (difficultyFactionID or instancesAndFactions[instanceID]))
 	or (not inInstance and watchBodyguard and bodyguardRepID)
 	or (not inInstance and (zonesAndFactions[mapID] or (parentMapID and zonesAndFactions[parentMapID])))
 

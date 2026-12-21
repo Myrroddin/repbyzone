@@ -58,6 +58,7 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[2981]	= 2765 -- Hyjal Summit/Guardians of Hyjal
 		instancesAndFactions[2994]	= GetFactionID(72, 76) -- Alcaz Prison/Stormwind or Orgrimmar
 		-- Use the capital factions for Excavation Site rather than its mixed quest reputations.
+		instancesAndFactions[2997]	= GetFactionID(2799, 2798) -- Darkspear Islands/Theramore Expeditionary Force or Darkspear Raiders
 		instancesAndFactions[2998]	= GetFactionID(72, 76) -- Excavation Site: Wetlands/Stormwind or Orgrimmar
 		instancesAndFactions[2999]	= GetFactionID(72, 68) -- Ruins of Lordaeron/Stormwind or Undercity
 		instancesAndFactions[3001]	= GetFactionID(47, 68) -- Shaper's Terrace/Ironforge or Undercity
@@ -185,6 +186,7 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[1105]	= GetFactionID(1353, 1352) -- Deepwind Gorge/Tushui Pandaren or Huojin Pandaren
 		instancesAndFactions[1112]	= 1012 -- Pursuing the Black Harvest (Warlock)/Ashtongue Deathsworn
 		instancesAndFactions[1113]	= 909 -- Transport: Darkmoon Carousel/Darkmoon Faire
+		instancesAndFactions[1126]	= GetFactionID(1387, 1388) -- Isle of Thunder progression scenarios/Kirin Tor Offensive or Sunreaver Onslaught
 		instancesAndFactions[1130]	= GetFactionID(47, 2103) -- Blood in the Snow/Ironforge or Zandalari Empire
 		instancesAndFactions[1131]	= 46 -- The Secrets of Ragefire/Orgrimmar
 		instancesAndFactions[1136]	= GetFactionID(72, 76) -- Siege of Orgrimmar/Stormwind or Orgrimmar
@@ -221,6 +223,7 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[1516]	= 1859 -- The Arcway/The Nightfallen
 		instancesAndFactions[1519]	= GetFactionID(69, 911) -- The Fel Hammer (Demon Hunter Class Hall)/Darnassus or Silvermoon City
 		instancesAndFactions[1520]	= 1883 -- The Emerald Nightmare/Dreamweavers
+		instancesAndFactions[1522]	= GetFactionID(72, 76) -- Dreadscar Rift (Warlock scenario)/Stormwind or Orgrimmar
 		instancesAndFactions[1530]	= 1859 -- The Nighthold/The Nightfallen
 		instancesAndFactions[1544]	= 1090 -- Volet Hold/Kirin Tor
 		instancesAndFactions[1571]	= 1859 -- Court of Stars/The Nightfallen
@@ -268,10 +271,13 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[2147]	= 1098 -- Icecrown Citadel (8.1)/Knights of the Ebon Blade
 		instancesAndFactions[2164]	= GetFactionID(2401, 2373) -- The Eternal Palace/Waveblade Ankoan or The Unshackled
 		instancesAndFactions[2177]	= GetFactionID(509, 510) -- Arathi Basin (Comp Stomp)/The League of Arathor or The Defilers
+		instancesAndFactions[2209]	= 2574 -- Emerald Dream (Heart of Azeroth scenario)/Dream Wardens
 		instancesAndFactions[2212]	= 76 -- Horrific Vision of Orgrimmar/Orgrimmar
 		instancesAndFactions[2213]	= 72 -- Horrific Vision of Stormwind/Stormwind
+		instancesAndFactions[2214]	= 1135 -- The Maelstrom - Heart of Azeroth/The Earthen Ring
 		instancesAndFactions[2217]	= 2164 -- Ny'alotha: The Waking City/Champions of Azeroth
 		instancesAndFactions[2268]	= 2391 -- Mechagon City/Rustbolt Resistance
+		instancesAndFactions[2278]	= 2413 -- Revendreth scenario/Court of Harvesters
 		instancesAndFactions[2284]	= 2413 -- Sanguine Depths/Court of Harvesters
 		instancesAndFactions[2285]	= 2407 -- Spires of Ascension/The Ascended
 		instancesAndFactions[2286]	= 2407 -- The Necrotic Wake/The Ascended
@@ -282,9 +288,13 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[2292]	= GetFactionID(509, 510) -- Arathi (Epic Warfront)/The League of Arathor or The Defilers
 		instancesAndFactions[2293]	= 2410 -- Theater of Pain/The Undying Army
 		instancesAndFactions[2296]	= 2413 -- Castle Nathria/Court of Harvesters
+		instancesAndFactions[2303]	= 2465 -- Ardenweald scenario/The Wild Hunt
+		instancesAndFactions[2362]	= 2410 -- Maldraxxus covenant finale/The Undying Army
+		instancesAndFactions[2371]	= 2465 -- Ardenweald covenant finale/The Wild Hunt
 		instancesAndFactions[2441]	= 2432 -- Tazavesh, The Veiled Market/Ve'nari
 		instancesAndFactions[2450]	= self.covenantRepID -- Sanctum of Domination/Covenant
 		instancesAndFactions[2451]	= 2507 -- Uldaman: Legacy of Tyr/Dragonscale Expedition
+		instancesAndFactions[2464]	= 2465 -- Battle of Ardenweald/The Wild Hunt
 		instancesAndFactions[2481]	= 2478 -- Sepulcher of the First Ones/The Enlightened
 		instancesAndFactions[2515]	= 2511 -- The Azure Vault/Iskaara Tuskarr
 		instancesAndFactions[2516]	= 2520 -- The Nokhud Offensive/Clan Nokhud
