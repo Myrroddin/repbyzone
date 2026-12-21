@@ -62,7 +62,7 @@ function addon:ZoneAndFactionList()
 		zonesAndFactions[1458]	= 68 -- Undercity/Undercity
 	else
 		-- Mists supplies the modern vanilla maps and their changed reputations.
-		zonesAndFactions[1]		= 46 -- Durotar/Orgrimmar
+		zonesAndFactions[1]		= 76 -- Durotar/Orgrimmar
 		zonesAndFactions[7]		= 81 -- Mulgore/Thunder Bluff
 		zonesAndFactions[10]	= GetFactionID(470, 76) -- Northern Barrens/Ratchet or Orgrimmar
 		zonesAndFactions[14]	= GetFactionID(509, 510) -- Arathi Highlands/The League of Arathor or The Defilers
@@ -105,7 +105,7 @@ function addon:ZoneAndFactionList()
 		zonesAndFactions[87]	= 47 -- Ironforge/Ironforge
 		zonesAndFactions[88]	= 81 -- Thunder Bluff/Thunder Bluff
 		zonesAndFactions[89]	= 69 -- Darnassus/Darnassus
-		zonesAndFactions[90]	= 68 -- Undercity/Undercity
+		zonesAndFactions[self.isMists and 998 or 90]	= 68 -- Undercity/Undercity
 	end
 
 	-- Forever retains every Era UiMap ID; apply its new zone mappings after the base.
@@ -164,25 +164,23 @@ function addon:ZoneAndFactionList()
 		zonesAndFactions[203]	= 1135 -- Vashj'ir/The Earthen Ring
 		zonesAndFactions[204]	= 1135 -- Abyssal Depths/The Earthen Ring
 		zonesAndFactions[205]	= 1135 -- Shimmering Expanse/The Earthen Ring
-		zonesAndFactions[207]	= 1135 -- Deephom/The Earthen Ring
+		zonesAndFactions[207]	= 1135 -- Deepholm/The Earthen Ring
 		zonesAndFactions[210]	= GetFactionID(72, 76) -- The Cape of Stranglethorn/Stormwind or Orgrimmar
 		zonesAndFactions[217]	= GetFactionID(1134, 68) -- Ruins of Gilneas/Gilneas or Undercity
 		zonesAndFactions[218]	= 1134 -- Ruins of Gilneas City/Gilneas
 		zonesAndFactions[224]	= GetFactionID(72, 76) -- Stranglethorn Vale/Stormwind or Orgrimmar
 		zonesAndFactions[241]	= GetFactionID(1174, 1172) -- Twilight Highlands/Wildhammer Clan or Dragonmaw Clan
-		zonesAndFactions[244]	= GetFactionID(1177, 1178) -- Tol Barad/Baradin's Warders or Hellscream's Reach
-		zonesAndFactions[245]	= GetFactionID(1177, 1178) -- Tol Barad Peninsula/Baradin's Warders or Hellscream's Reach
+		zonesAndFactions[244]	= GetFactionID(1177, 1178) -- Tol Barad/Baradin's Wardens or Hellscream's Reach
+		zonesAndFactions[245]	= GetFactionID(1177, 1178) -- Tol Barad Peninsula/Baradin's Wardens or Hellscream's Reach
 		zonesAndFactions[249]	= 1173 -- Uldum/Ramkahen
 		zonesAndFactions[276]	= 1135 -- The Maelstrom/The Earthen Ring
-		zonesAndFactions[738]	= 1204 -- Firelands/Avengers of Hyjal
 		zonesAndFactions[371]	= GetFactionID(1242, 1228) -- Jade Forest/Pearlfin Jinyu or Forest Hozen
 		zonesAndFactions[376]	= 1272 -- Valley of the Four Winds/The Tillers
 		zonesAndFactions[378]	= GetFactionID(1353, 1352, 1216) -- The Wandering Isle/Tushui Pandaren or Huojin Pandaren or Shang Xi's Academy
 		zonesAndFactions[379]	= 1270 -- Kun-Lai Summit/Shado-Pan
-		zonesAndFactions[388]	= 1270 -- Towlong Steppes/Shado-Pan
+		zonesAndFactions[388]	= 1270 -- Townlong Steppes/Shado-Pan
 		zonesAndFactions[390]	= 1269 -- Vale of Eternal Blossoms/Golden Lotus
-		zonesAndFactions[407]	= 909 -- Darkmoon Island (orphan)/Darkmoon Faire
-		zonesAndFactions[408]	= 909 -- Darkmoon Island (dungeon)/Darkmoon Faire
+		zonesAndFactions[407]	= 909 -- Darkmoon Island (outdoor map)/Darkmoon Faire
 		zonesAndFactions[418]	= 1302 -- Krasarang Wilds/The Anglers
 		zonesAndFactions[422]	= 1337 -- Dread Wastes/The Klaxxi
 		zonesAndFactions[425]	= 72 -- Northshire/Stormwind
@@ -194,6 +192,8 @@ function addon:ZoneAndFactionList()
 
 	-- Standard adds later expansions and applies replacements after the Mists base.
 	if self.isStandard then
+		zonesAndFactions[408]	= 909 -- Darkmoon Island (alternate outdoor map)/Darkmoon Faire
+		zonesAndFactions[738]	= 1204 -- Firelands/Avengers of Hyjal
 		zonesAndFactions[525]	= 1445 -- Frostfire Ridge/Frostwolf Orcs
 		zonesAndFactions[534]	= GetFactionID(1847, 1848) -- Tanaan Jungle/Hand of the Prophet or Vol'jin's Headhunters
 		zonesAndFactions[535]	= GetFactionID(1731, 1445) -- Talador/Council of Exarchs or Frostwolf Orcs
@@ -208,7 +208,7 @@ function addon:ZoneAndFactionList()
 		zonesAndFactions[626]	= 349 -- Dalaran: Hall of Shadows (Rogue Class Hall)/Ravenholdt
 		zonesAndFactions[627]	= 1090 -- Dalaran City/Kirin Tor
 		zonesAndFactions[628]	= 1090 -- Dalaran: The Underbelly/Kirin Tor
-		zonesAndFactions[629]	= 1090 -- Dalran: Aegwynn's Gallery/Kirin Tor
+		zonesAndFactions[629]	= 1090 -- Dalaran: Aegwynn's Gallery/Kirin Tor
 		zonesAndFactions[630]	= 1900 -- Azsuna/Court of Farondis
 		zonesAndFactions[634]	= 1948 -- Stormheim/Valarjar
 		zonesAndFactions[641]	= 1883 -- Val'sharah/Dreamweavers
@@ -223,7 +223,7 @@ function addon:ZoneAndFactionList()
 		zonesAndFactions[726]	= 1135 -- The Maelstrom/The Earthen Ring
 		zonesAndFactions[734]	= 1090 -- Hall of the Guardian (Mage Class Hall)/Kirin Tor
 		zonesAndFactions[735]	= 1090 -- The Guardian's Library (Mage Class Hall)/Kirin Tor
-		zonesAndFactions[739]	= GetFactionID(69, 1828) -- Trueshot Lodge (Hunter Class Hall)/Darnassus or Highmountain Tauren
+		zonesAndFactions[739]	= GetFactionID(69, 1828) -- Trueshot Lodge (Hunter Class Hall)/Darnassus or Highmountain Tribe
 		zonesAndFactions[747]	= 609 -- The Dreamgrove/Cenarion Circle
 		zonesAndFactions[750]	= 1828 -- Thunder Totem/Highmountain Tribe
 		zonesAndFactions[790]	= 1894 -- Eye of Azshara/The Wardens
@@ -232,10 +232,10 @@ function addon:ZoneAndFactionList()
 		zonesAndFactions[863]	= GetFactionID(2159, 2156) -- Nazmir/7th Legion or Talanji's Expedition
 		zonesAndFactions[864]	= GetFactionID(2159, 2158) -- Vol'dun/7th Legion or Voldunai
 		zonesAndFactions[882]	= 2170 -- Eredath (formerly Mac'Aree)/Argussian Reach
-		zonesAndFactions[895]	= GetFactionID(2160, 2157) -- Tiragarde Sound/Proudmore Admiralty or The Honorbound
-		zonesAndFactions[896]	= GetFactionID(2167, 2157) -- Drustvar/Order of Embers or The Honorbound
+		zonesAndFactions[895]	= GetFactionID(2160, 2157) -- Tiragarde Sound/Proudmoore Admiralty or The Honorbound
+		zonesAndFactions[896]	= GetFactionID(2161, 2157) -- Drustvar/Order of Embers or The Honorbound
 		zonesAndFactions[942]	= GetFactionID(2162, 2157) -- Stormsong Valley/Storm's Wake or The Honorbound
-		zonesAndFactions[1161]	= GetFactionID(2160, 2157) -- Borealus/Proudmore Admiralty or The Honorbound
+		zonesAndFactions[1161]	= GetFactionID(2160, 2157) -- Boralus/Proudmoore Admiralty or The Honorbound
 		zonesAndFactions[1165]	= GetFactionID(2159, 2103) -- Dazar'alor/7th Legion or Zandalari Empire
 		zonesAndFactions[1355]	= GetFactionID(2400, 2373) -- Nazjatar/Waveblade Ankoan or The Unshackled
 		zonesAndFactions[1462]	= 2391 -- Mechagon Island/Rustbolt Resistance
@@ -279,7 +279,7 @@ function addon:ZoneAndFactionList()
 		zonesAndFactions[2239]	= 2574 -- Amirdrassil/Dream Wardens
 		zonesAndFactions[2248]	= 2590 -- Isle of Dorn/Council of Dornogal
 		zonesAndFactions[2255]	= 2600 -- Azj-Kahet/The Severed Threads
-		zonesAndFactions[2339]	= 2590 -- Dornogol/ Council of Dornogal
+		zonesAndFactions[2339]	= 2590 -- Dornogal/ Council of Dornogal
 		zonesAndFactions[2346]	= 2653 -- Undermine/The Cartels of Undermine
 		zonesAndFactions[2369]	= 2570 -- Siren Isle/Hallowfall Arathi
 		zonesAndFactions[2371]	= 2658 -- K'aresh/The K'aresh Trust

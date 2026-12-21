@@ -1,21 +1,44 @@
 -- Cache global functions and constants once; keep saved-variable access through the live global table.
 local _G = _G
 local ACCEPT = ACCEPT
+local CollapseFactionHeader = C_Reputation and C_Reputation.CollapseFactionHeader or CollapseFactionHeader
 local DEFAULT = DEFAULT
 local Enum = Enum
+local ExpandFactionHeader = C_Reputation and C_Reputation.ExpandFactionHeader or ExpandFactionHeader
 local FACTION_ALLIANCE = FACTION_ALLIANCE
 local FACTION_HORDE = FACTION_HORDE
 local FACTION_INACTIVE = FACTION_INACTIVE
+local GetActiveCovenantID = C_Covenants and C_Covenants.GetActiveCovenantID
+local GetBestMapForUnit = C_Map.GetBestMapForUnit
+local GetDelvesFactionForSeason = C_DelvesUI and C_DelvesUI.GetDelvesFactionForSeason
+local GetFactionDataByID = C_Reputation and C_Reputation.GetFactionDataByID
+local GetFactionDataByIndex = C_Reputation and C_Reputation.GetFactionDataByIndex
 local GetInstanceInfo = GetInstanceInfo
 local GetInventoryItemID = GetInventoryItemID
+local GetMapInfo = C_Map.GetMapInfo
 local GetMinimapZoneText = GetMinimapZoneText
+local GetNumFactions = C_Reputation and C_Reputation.GetNumFactions or GetNumFactions
+local GetWatchedFactionData = C_Reputation and C_Reputation.GetWatchedFactionData
 local INVSLOT_TABARD = INVSLOT_TABARD
 local IsInInstance = IsInInstance
+local IsPlayerNeutral = IsPlayerNeutral
+local IsQuestFlaggedCompleted = C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
+local LegacyGetFactionInfo = GetFactionInfo
+local LegacyGetFactionInfoByID = GetFactionInfoByID
+local LegacyGetWatchedFactionInfo = GetWatchedFactionInfo
 local LibStub = LibStub
+local max = math.max
 local MAX_REPUTATION_REACTION = MAX_REPUTATION_REACTION
+local next = next
 local NONE = NONE
+local pairs = pairs
+local rawget = rawget
+local SetWatchedFactionByID = C_Reputation and C_Reputation.SetWatchedFactionByID
+local SetWatchedFactionIndex = C_Reputation and C_Reputation.SetWatchedFactionByIndex or SetWatchedFactionIndex
 local StaticPopupDialogs = StaticPopupDialogs
 local StaticPopup_Show = StaticPopup_Show
+local tonumber = tonumber
+local type = type
 local UNKNOWN = UNKNOWN
 local UnitClassBase = UnitClassBase
 local UnitFactionGroup = UnitFactionGroup
@@ -28,12 +51,6 @@ local WOW_PROJECT_ID = WOW_PROJECT_ID
 local WOW_PROJECT_MAINLINE = WOW_PROJECT_MAINLINE
 local WOW_PROJECT_MISTS_CLASSIC = WOW_PROJECT_MISTS_CLASSIC
 local WOW_PROJECT_WRATH_CLASSIC = WOW_PROJECT_WRATH_CLASSIC
-local max = math.max
-local next = next
-local pairs = pairs
-local rawget = rawget
-local tonumber = tonumber
-local type = type
 
 -- WoWLua-LS needs this class link, AceDB type, and the methods supplied by later-loaded files.
 ---@class RepByZone: AceAddon, AceEvent-3.0, AceConsole-3.0, LibAboutPanel-2.0
@@ -47,25 +64,6 @@ local type = type
 ---@field SubZonesAndFactionsList function
 local addon = LibStub("AceAddon-3.0"):NewAddon("RepByZone", "AceEvent-3.0", "AceConsole-3.0", "LibAboutPanel-2.0")
 local L = LibStub("AceLocale-3.0"):GetLocale("RepByZone")
-
--- These calls have matching signatures; only the reputation getters need return-value wrappers.
-local CollapseFactionHeader = C_Reputation and C_Reputation.CollapseFactionHeader or CollapseFactionHeader
-local ExpandFactionHeader = C_Reputation and C_Reputation.ExpandFactionHeader or ExpandFactionHeader
-local GetNumFactions = C_Reputation and C_Reputation.GetNumFactions or GetNumFactions
-local SetWatchedFactionByID = C_Reputation and C_Reputation.SetWatchedFactionByID
-local SetWatchedFactionIndex = C_Reputation and C_Reputation.SetWatchedFactionByIndex or SetWatchedFactionIndex
-local GetFactionDataByIndex = C_Reputation and C_Reputation.GetFactionDataByIndex
-local GetFactionDataByID = C_Reputation and C_Reputation.GetFactionDataByID
-local GetWatchedFactionData = C_Reputation and C_Reputation.GetWatchedFactionData
-local LegacyGetFactionInfo = GetFactionInfo
-local LegacyGetFactionInfoByID = GetFactionInfoByID
-local LegacyGetWatchedFactionInfo = GetWatchedFactionInfo
-local GetBestMapForUnit = C_Map.GetBestMapForUnit
-local GetMapInfo = C_Map.GetMapInfo
-local IsPlayerNeutral = IsPlayerNeutral
-local GetActiveCovenantID = C_Covenants and C_Covenants.GetActiveCovenantID
-local IsQuestFlaggedCompleted = C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
-local GetDelvesFactionForSeason = C_DelvesUI and C_DelvesUI.GetDelvesFactionForSeason
 
 addon.isEra = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC
 addon.isForever = WOW_PROJECT_ID == WOW_PROJECT_CAMELOT
@@ -306,7 +304,6 @@ function addon:OnEnable()
 	bodyguardRepID = self:GetActiveBodyguardRepID()
 	self:GetEquippedTabard(nil, "player")
 	self:ConfigureEvents()
-	self:SwitchedZones()
 end
 
 function addon:OnDisable()
@@ -330,6 +327,8 @@ function addon:RefreshConfig()
 	else
 		self:Enable()
 	end
+	-- Login waits for location events; explicit configuration changes refresh immediately.
+	if db.enabled then self:SwitchedZones() end
 end
 
 function addon:SlashHandler()

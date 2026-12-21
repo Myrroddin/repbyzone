@@ -11,6 +11,7 @@ end
 function addon:InstancesAndFactionList()
 	-- Rebuild faction-, race-, and covenant-dependent values when Core requests fresh data.
 	local instancesAndFactions = {}
+		instancesAndFactions[369]	= 72 -- Deeprun Tram/Stormwind
 
 	-- Classic Era is the base; later blocks apply client-specific additions and replacements.
 	instancesAndFactions[30]	= GetFactionID(730, 729) -- Alterac Valley/Stormpike Guard or Frostwolf Clan
@@ -30,7 +31,7 @@ function addon:InstancesAndFactionList()
 	instancesAndFactions[249]	= GetFactionID(72, 76) -- Onyxia's Lair/Stormwind or Orgrimmar
 	instancesAndFactions[289]	= 529 -- Scholomance/Argent Dawn
 	instancesAndFactions[309]	= 270 -- Zul'Gurub/Zandalar Tribe
-	instancesAndFactions[329]	= 529 -- Strathholme/Argent Dawn
+	instancesAndFactions[329]	= 529 -- Stratholme/Argent Dawn
 	instancesAndFactions[349]	= 609 -- Maraudon/Cenarion Circle
 	instancesAndFactions[389]	= 76 -- Ragefire Chasm/Orgrimmar
 	instancesAndFactions[409]	= 749 -- Molten Core/Hydraxian Waterlords
@@ -38,7 +39,7 @@ function addon:InstancesAndFactionList()
 	instancesAndFactions[469]	= GetFactionID(72, 76) -- Blackwing Lair/Stormwind or Orgrimmar
 	instancesAndFactions[489]	= GetFactionID(890, 889) -- Warsong Gulch/Silverwing Sentinels or Warsong Outriders
 	instancesAndFactions[509]	= 609 -- Ruins of Ahn'Qiraj/Cenarion Circle
-	instancesAndFactions[529]	= GetFactionID(509, 510) -- Arathi Basin/The Leage of Arathor or The Defilers
+	instancesAndFactions[529]	= GetFactionID(509, 510) -- Arathi Basin/The League of Arathor or The Defilers
 	instancesAndFactions[531]	= 910 -- Temple of Ahn'Qiraj/Brood of Nozdormu
 	instancesAndFactions[533]	= 529 -- Naxxramas/Argent Dawn
 
@@ -69,6 +70,7 @@ function addon:InstancesAndFactionList()
 
 	-- The Burning Crusade.
 	if self.isTBC or self.isWrath or self.isMists or self.isStandard then
+		instancesAndFactions[568]	= GetFactionID(72, 911) -- Zul'Aman/Stormwind or Silvermoon City
 		instancesAndFactions[269]	= 989 -- The Black Morass/Keepers of Time
 		instancesAndFactions[532]	= 967 -- Karazhan/The Violet Eye
 		instancesAndFactions[534]	= 990 -- Hyjal Summit/The Scale of the Sands
@@ -97,9 +99,10 @@ function addon:InstancesAndFactionList()
 
 	-- Wrath of the Lich King.
 	if self.isWrath or self.isMists or self.isStandard then
+		instancesAndFactions[617]	= 1090 -- Dalaran Arena/Kirin Tor
 		instancesAndFactions[189] 	= 1106 -- Scarlet Monastery/Argent Crusade
 		instancesAndFactions[289]	= 1106 -- Scholomance/Argent Crusade
-		instancesAndFactions[329]	= 1106 -- Strathholme/Argent Crusade
+		instancesAndFactions[329]	= 1106 -- Stratholme/Argent Crusade
 		instancesAndFactions[533]	= 1106 -- Naxxramas/Argent Crusade
 		instancesAndFactions[574]	= GetFactionID(1050, 1067) -- Utgarde Keep/Valiance Expedition or The Hand of Vengeance
 		instancesAndFactions[575]	= GetFactionID(1050, 1067) -- Utgarde Pinnacle/Valiance Expedition or The Hand of Vengeance
@@ -116,7 +119,7 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[608]	= 1090 -- The Violet Hold/Kirin Tor
 		instancesAndFactions[615]	= 1091 -- The Obsidian Sanctum/The Wyrmrest Accord
 		instancesAndFactions[616]	= 1091 -- The Eye of Eternity/The Wyrmrest Accord
-		instancesAndFactions[618]	= 1374 -- The Ring of Valor/Brawl'gar Arena
+		instancesAndFactions[618]	= 76 -- The Ring of Valor/Orgrimmar
 		instancesAndFactions[619]	= GetFactionID(1050, 1067) -- Ahn'kahet: The Old Kingdom/Valiance Expedition or The Hand of Vengeance
 		instancesAndFactions[624]	= GetFactionID(1037, 1052) -- Vault of Archavon/Alliance Vanguard or Horde Expedition
 		instancesAndFactions[628]	= GetFactionID(1050, 1085) -- Isle of Conquest/Valiance Expedition or Warsong Offensive
@@ -127,21 +130,22 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[658]	= 1156 -- Pit of Saron/The Ashen Verdict
 		instancesAndFactions[668]	= 1156 -- Halls of Reflection/The Ashen Verdict
 		instancesAndFactions[724]	= 1091 -- The Ruby Sanctum/The Wyrmrest Accord
-		instancesAndFactions[1001]	= 1106 -- Scarlet Halls/Argent Crusade
-		instancesAndFactions[1004]	= 1106 -- Scarlet Monastary/Argent Crusade
-		instancesAndFactions[1007]	= 1106 -- Scholomance/Argent Crusade
 	end
 
 	-- Mists Classic and Standard.
 	if self.isMists or self.isStandard then
+		instancesAndFactions[618]	= nil -- The Ring of Valor arena was retired in patch 5.1; Brawl'gar Arena uses map 1043.
+		instancesAndFactions[727]	= GetFactionID(72, 1133) -- Silvershard Mines/Stormwind or Bilgewater Cartel
+		instancesAndFactions[1043]	= 1374 -- Brawl'gar Arena/Brawl'gar Arena
+		instancesAndFactions[1001]	= 1106 -- Scarlet Halls/Argent Crusade
+		instancesAndFactions[1004]	= 1106 -- Scarlet Monastery/Argent Crusade
+		instancesAndFactions[1007]	= 1106 -- Scholomance/Argent Crusade
 		instancesAndFactions[309]	= nil -- Removed: Zul'Gurub/Zandalar Tribe
 		instancesAndFactions[33]	= GetFactionID(1134, 68) -- Shadowfang Keep/Gilneas or Undercity
 		instancesAndFactions[209]	= GetFactionID(1174, 530) -- Zul'Farrak/Wildhammer Clan or Darkspear Trolls
-		instancesAndFactions[369]	= 72 -- Deeprun Tram/Stormwind
 		instancesAndFactions[429]	= 69 -- Dire Maul/Darnassus
-		instancesAndFactions[568]	= GetFactionID(72, 911) -- Zul'Aman/Stormwind or Silvermoon City
 		instancesAndFactions[643]	= 1135 -- Throne of the Tides/The Earthen Ring
-		instancesAndFactions[644]	= 2164 -- Halls of Origination/Champions of Azeroth
+		instancesAndFactions[644]	= self.isStandard and 2164 or 1173 -- Halls of Origination/Champions of Azeroth (Standard) or Ramkahen (Mists)
 		instancesAndFactions[645]	= 1158 -- Blackrock Caverns/Guardians of Hyjal
 		instancesAndFactions[657]	= 1173 -- The Vortex Pinnacle/Ramkahen
 		instancesAndFactions[669]	= 1158 -- Blackwing Descent/Guardians of Hyjal
@@ -150,16 +154,16 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[720]	= 1204 -- Firelands/Avengers of Hyjal
 		instancesAndFactions[725]	= 1135 -- The Stonecore/The Earthen Ring
 		instancesAndFactions[726]	= GetFactionID(1174, 1172) -- Twin Peaks/Wildhammer Clan or Dragonmaw Clan
-		instancesAndFactions[732]	= GetFactionID(1177, 1178) -- Tol Barad/Baradin's Warders or Hellscream's Reach
+		instancesAndFactions[732]	= GetFactionID(1177, 1178) -- Tol Barad/Baradin's Wardens or Hellscream's Reach
 		instancesAndFactions[754]	= 1173 -- Throne of the Four Winds/Ramkahen
 		instancesAndFactions[755]	= 1173 -- Lost City of the Tol'vir/Ramkahen
-		instancesAndFactions[757]	= GetFactionID(1177, 1178) -- Baradin Hold/Bardin's Warders or Hellscream's Reach
+		instancesAndFactions[757]	= GetFactionID(1177, 1178) -- Baradin Hold/Baradin's Wardens or Hellscream's Reach
 		instancesAndFactions[761]	= GetFactionID(1134, 68) -- The Battle for Gilneas/Gilneas or Undercity
 		instancesAndFactions[859]	= GetFactionID(72, 76) -- Zul'Gurub/Stormwind or Orgrimmar
 		instancesAndFactions[938]	= 910 -- End Time/Brood of Nozdormu
 		instancesAndFactions[939]	= 989 -- Well of Eternity/Keepers of Time
 		instancesAndFactions[940]	= 1091 -- Hour of Twilight/The Wyrmrest Accord
-		instancesAndFactions[959]	= 1270 -- Shado-pan Monestary/Shado-Pan
+		instancesAndFactions[959]	= 1270 -- Shado-Pan Monastery/Shado-Pan
 		instancesAndFactions[960]	= 1341 -- Temple of the Jade Serpent/The August Celestials
 		instancesAndFactions[961]	= 1272 -- Stormstout Brewery/The Tillers
 		instancesAndFactions[962]	= 1270 -- Gate of the Setting Sun/Shado-Pan
@@ -178,29 +182,25 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[1048]	= 1302 -- Unga Ingoo/The Anglers
 		instancesAndFactions[1050]	= 1337 -- Assault on Zan'vess/The Klaxxi
 		instancesAndFactions[1051]	= GetFactionID(1353, 1352) -- Brewmoon Festival/Tushui Pandaren or Huojin Pandaren
-		instancesAndFactions[1095]	= 1395 -- Dagger in the Dark (Alliance)/The Lorewalkers
+		instancesAndFactions[1095]	= 1345 -- Dagger in the Dark (Alliance)/The Lorewalkers
 		instancesAndFactions[1098]	= 1270 -- Throne of Thunder/Shado-Pan
 		instancesAndFactions[1102]	= 1375 -- Domination Point (Horde)/Dominance Offensive
 		instancesAndFactions[1103]	= 1376 -- Lion's Landing/Operation: Shieldwall
-		instancesAndFactions[1104]	= 1395 -- A Little Patience (Horde)/The Lorewalkers
+		instancesAndFactions[1104]	= 1345 -- A Little Patience (Horde)/The Lorewalkers
 		instancesAndFactions[1105]	= GetFactionID(1353, 1352) -- Deepwind Gorge/Tushui Pandaren or Huojin Pandaren
 		instancesAndFactions[1112]	= 1012 -- Pursuing the Black Harvest (Warlock)/Ashtongue Deathsworn
 		instancesAndFactions[1113]	= 909 -- Transport: Darkmoon Carousel/Darkmoon Faire
 		instancesAndFactions[1126]	= GetFactionID(1387, 1388) -- Isle of Thunder progression scenarios/Kirin Tor Offensive or Sunreaver Onslaught
-		instancesAndFactions[1130]	= GetFactionID(47, 2103) -- Blood in the Snow/Ironforge or Zandalari Empire
-		instancesAndFactions[1131]	= 46 -- The Secrets of Ragefire/Orgrimmar
+		instancesAndFactions[1130]	= GetFactionID(47, self.isStandard and 2103 or nil) -- Blood in the Snow/Ironforge or Zandalari Empire (Standard only; otherwise use the normal fallback)
+		instancesAndFactions[1131]	= 76 -- The Secrets of Ragefire/Orgrimmar
 		instancesAndFactions[1136]	= GetFactionID(72, 76) -- Siege of Orgrimmar/Stormwind or Orgrimmar
 		instancesAndFactions[1148]	= self.racialRepID -- Proving Grounds/racial rep
-		instancesAndFactions[1155]	= GetFactionID(509, 510) -- Stromgarde Keep/The League of Arathor or The Defilers
-		instancesAndFactions[2245]	= GetFactionID(1353, 1352) -- Deepwind Gorge/Tushui Pandaren or Huojin Pandaren
+		-- Stromgarde Keep (1155) was a development experiment, not the released Arathi warfront.
 	end
 
 	-- Standard: later expansions and changes to older instances.
 	if self.isStandard then
-		instancesAndFactions[617]	= 1090 -- Dalaran Arena/Kirin Tor
-		instancesAndFactions[721]	= 1948 -- Halls of Valor (scenario)/Valarjar
-		instancesAndFactions[727]	= GetFactionID(72, 1133) -- Silvershard Mines/Stormwind or Bilgewater Cartel
-		instancesAndFactions[1043]	= 1374 -- Brawl'gar Arena/Brawl'gar Arena
+		instancesAndFactions[2245]	= GetFactionID(1353, 1352) -- Deepwind Gorge/Tushui Pandaren or Huojin Pandaren
 		instancesAndFactions[1175]	= 1711 -- Bloodmaul Slag Mines/Steamwheedle Preservation Society
 		instancesAndFactions[1176]	= GetFactionID(1731, 1445) -- Shadowmoon Burial Grounds/Council of Exarchs or Frostwolf Orcs
 		instancesAndFactions[1182]	= GetFactionID(1710, 1708) -- Auchindoun/Sha'tari Defense or Laughing Skull Orcs
@@ -225,13 +225,13 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[1520]	= 1883 -- The Emerald Nightmare/Dreamweavers
 		instancesAndFactions[1522]	= GetFactionID(72, 76) -- Dreadscar Rift (Warlock scenario)/Stormwind or Orgrimmar
 		instancesAndFactions[1530]	= 1859 -- The Nighthold/The Nightfallen
-		instancesAndFactions[1544]	= 1090 -- Volet Hold/Kirin Tor
+		instancesAndFactions[1544]	= 1090 -- Assault on Violet Hold/Kirin Tor
 		instancesAndFactions[1571]	= 1859 -- Court of Stars/The Nightfallen
 		instancesAndFactions[1592]	= 2704 -- Sporefall/Hara'ti
-		instancesAndFactions[1594]	= 1133 -- The Motherloade!!/Bilgewater Cartel
+		instancesAndFactions[1594]	= 1133 -- The MOTHERLODE!!/Bilgewater Cartel
 		instancesAndFactions[1648]	= 1948 -- Trial of Valor/Valarjar
 		instancesAndFactions[1651]	= 967 -- Return to Karazhan/The Violet Eye
-		instancesAndFactions[1676]	= 2045 -- Tomb of Sargeras/Armies of the Legionfall
+		instancesAndFactions[1676]	= 2045 -- Tomb of Sargeras/Armies of Legionfall
 		instancesAndFactions[1677]	= 2045 -- Cathedral of Eternal Night/Armies of Legionfall
 		instancesAndFactions[1681]	= GetFactionID(509, 510) -- Arathi Basin (Winter)/The League of Arathor or The Defilers
 		instancesAndFactions[1712]	= 2165 -- Antorus, The Burning Throne/Army of the Light
@@ -240,8 +240,10 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[1762]	= 2103 -- King's Rest/Zandalari Empire
 		instancesAndFactions[1763]	= 2103 -- Atal'Dazar/Zandalari Empire
 		instancesAndFactions[1771]	= 2160 -- Tol Dagor/Proudmoore Admiralty
-		instancesAndFactions[1803]	= GetFactionID(2160, 2157) -- Seething Shore/Proudmore Admiralty or The Honorbound
-		instancesAndFactions[1804]	= GetFactionID(509, 510) -- Warfront: The Battle for Stromgarde/The League of Arathor or The Defilers
+		instancesAndFactions[1803]	= GetFactionID(2160, 2157) -- Seething Shore/Proudmoore Admiralty or The Honorbound
+		-- Active faction-specific warfronts replace the unused Stromgarde prototype (1804).
+		instancesAndFactions[1876]	= GetFactionID(509, 510) -- The Battle for Stromgarde (Horde map)/The League of Arathor or The Defilers
+		instancesAndFactions[1943]	= instancesAndFactions[1876] -- The Battle for Stromgarde (Alliance map)/same faction associations
 		instancesAndFactions[1813]	= GetFactionID(69, 76) -- Un'gol Ruins/Darnassus or Orgrimmar
 		instancesAndFactions[1814]	= GetFactionID(1134, 68) -- Havenswood/Gilneas or Undercity
 		instancesAndFactions[1822]	= GetFactionID(2160, 2103) -- Siege of Boralus/Proudmoore Admiralty or Zandalari Empire
@@ -255,10 +257,10 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[1892]	= 87 -- Rotting Mire/Bloodsail Buccaneers
 		instancesAndFactions[1893]	= 1106 -- Dread Chain/Argent Crusade
 		instancesAndFactions[1897]	= GetFactionID(1173, 2103) -- Molten Cay/Ramkahen or Zandalari Empire
-		instancesAndFactions[1898]	= GetFactionID(1050, 1067) -- Skittering Hollow/Valliance Expedition or The Hand of Vengeance
+		instancesAndFactions[1898]	= GetFactionID(1050, 1067) -- Skittering Hollow/Valiance Expedition or The Hand of Vengeance
 		instancesAndFactions[1907]	= GetFactionID(1353, 1352) -- Snowblossom Village/Tushui Pandaren or Huojin Pandaren
 		instancesAndFactions[1955]	= GetFactionID(2160, 2103) -- Uncharted Island/Proudmoore Admiralty or Zandalari Empire
-		instancesAndFactions[1979]	= GetFactionID(1073, 1064) -- Jorundall/The Kalu'ak or The Taunka
+		instancesAndFactions[1879]	= GetFactionID(1073, 1064) -- Jorundall/The Kalu'ak or The Taunka
 		instancesAndFactions[2070]	= GetFactionID(2160, 2103) -- Battle of Dazara'lor/Proudmoore Admiralty or Zandalari Empire
 		instancesAndFactions[2096]	= 2162 -- Crucible of Storms/Storm's Wake
 		instancesAndFactions[2097]	= 2391 -- Operation: Mechagon/Rustbolt Resistance
@@ -269,7 +271,7 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[2118]	= GetFactionID(1037, 1052) -- Battle for Wintergrasp/Alliance Vanguard or Horde Expedition
 		instancesAndFactions[2124]	= GetFactionID(2160, 76) -- Crestfall/Proudmoore Admiralty or Orgrimmar
 		instancesAndFactions[2147]	= 1098 -- Icecrown Citadel (8.1)/Knights of the Ebon Blade
-		instancesAndFactions[2164]	= GetFactionID(2401, 2373) -- The Eternal Palace/Waveblade Ankoan or The Unshackled
+		instancesAndFactions[2164]	= GetFactionID(2400, 2373) -- The Eternal Palace/Waveblade Ankoan or The Unshackled
 		instancesAndFactions[2177]	= GetFactionID(509, 510) -- Arathi Basin (Comp Stomp)/The League of Arathor or The Defilers
 		instancesAndFactions[2209]	= 2574 -- Emerald Dream (Heart of Azeroth scenario)/Dream Wardens
 		instancesAndFactions[2212]	= 76 -- Horrific Vision of Orgrimmar/Orgrimmar
@@ -285,7 +287,7 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[2289]	= 2410 -- Plaguefall/The Undying Army
 		instancesAndFactions[2290]	= 2465 -- Mists of Tirna Scithe/The Wild Hunt
 		instancesAndFactions[2291]	= 2465 -- De Other Side/The Wild Hunt
-		instancesAndFactions[2292]	= GetFactionID(509, 510) -- Arathi (Epic Warfront)/The League of Arathor or The Defilers
+		-- Map 2292 was an unused Arathi PvP warfront development map; no current mapping applies.
 		instancesAndFactions[2293]	= 2410 -- Theater of Pain/The Undying Army
 		instancesAndFactions[2296]	= 2413 -- Castle Nathria/Court of Harvesters
 		instancesAndFactions[2303]	= 2465 -- Ardenweald scenario/The Wild Hunt
@@ -327,13 +329,13 @@ function addon:InstancesAndFactionList()
 		instancesAndFactions[2810]	= 2658 -- Manaforge Omega/The K'aresh Trust
 		instancesAndFactions[2811]	= 2710 -- Magisters' Terrace/Silvermoon Court
 		instancesAndFactions[2813]	= 2714 -- Murder Row/Shades of the Row
-		instancesAndFactions[2825]	= 2437 -- Den of Nalorakk/Armani Tribe
+		instancesAndFactions[2825]	= 2696 -- Den of Nalorakk/Amani Tribe
 		-- Revisited visions retain the original visions' city-reputation associations.
 		instancesAndFactions[2827]	= 72 -- Horrific Vision of Stormwind (revisited)/Stormwind
 		instancesAndFactions[2828]	= 76 -- Horrific Vision of Orgrimmar (revisited)/Orgrimmar
 		instancesAndFactions[2830]	= 2658 -- Eco-Dome Al'Dani/The K'aresh Trust
 		instancesAndFactions[2859]	= 2704 -- The Blinding Vale/Hara'ti
-		instancesAndFactions[2874]	= 2437 -- Maisara Caverns/Armani Tribe
+		instancesAndFactions[2874]	= 2696 -- Maisara Caverns/Amani Tribe
 		instancesAndFactions[2912]	= 2699 -- The Voidspire/The Singularity
 		instancesAndFactions[2913]	= 2710 -- March on Quel'Danas/Silvermoon Court
 		instancesAndFactions[2915]	= 2699 -- Nexus-Point Xenas/The Singularity
@@ -380,7 +382,7 @@ if addon.isStandard then
 		[2660] = true, -- Ara-Kara, City of Echoes
 		[2661] = true, -- Cinderbrew Meadery
 		[2662] = true, -- The Dawnbreaker
-		[2669] = true, -- Ciy of Threads
+		[2669] = true, -- City of Threads
 		[2773] = true, -- Operation: Floodgate
 		[2830] = true, -- Eco-Dome Al'Dani
 

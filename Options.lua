@@ -70,7 +70,7 @@ function addon:GetOptions()
 				get = function() return db.profile.enabled end,
 				set = function(_, value)
 					db.profile.enabled = value
-					if value then self:Enable() else self:Disable() end
+					self:RefreshConfig()
 				end,
 			},
 			factionStuff = {

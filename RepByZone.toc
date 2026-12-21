@@ -69,21 +69,7 @@ Locales\zhTW.lua
 Core.lua
 InstanceData.lua
 ZoneData.lua
-
-# Classic Era and Forever
-SubZoneData-Vanilla.lua [AllowLoadGameType vanilla, forever] [ExcludeLoadGameType tbc, wrath, mists, standard]
-
-# The Burning Crusade Classic
-SubZoneData-TBC.lua [AllowLoadGameType tbc] [ExcludeLoadGameType vanilla, forever, wrath, mists, standard]
-
-# Wrath of the Lich King Classic / Titan Reforged
-SubZoneData-Wrath.lua [AllowLoadGameType wrath] [ExcludeLoadGameType vanilla, forever, tbc, mists, standard]
-
-# Mists of Pandaria Classic
-SubZoneData-Mists.lua [AllowLoadGameType mists] [ExcludeLoadGameType vanilla, forever, tbc, wrath, standard]
-
-# Standard / Retail
-SubZoneData-Mainline.lua [AllowLoadGameType standard] [ExcludeLoadGameType vanilla, forever, tbc, wrath, mists]
+SubZoneData.lua
 
 # Shared settings hide features unavailable on the current client.
 Options.lua
